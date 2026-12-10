@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 
 # Host service selection and hardware/session deltas.
 {
@@ -25,6 +25,16 @@
   hardware.nvidia = {
     # Turing or newer; current open modules support this GPU.
     open = true;
+
+    # 620.73.04 cannot find libnvidia-allocator when X loads its PRIME provider.
+    # Add the standard NixOS driver library path until the upstream packaging fix lands.
+    # https://github.com/NixOS/nixpkgs/issues/598676
+    package = config.boot.kernelPackages.nvidiaPackages.stable.overrideAttrs (old: {
+      postFixup = (old.postFixup or "") + ''
+        patchelf --add-rpath /run/opengl-driver/lib \
+          $bin/lib/xorg/modules/drivers/nvidia_drv.so
+      '';
+    });
 
     # lspci: iGPU on bus 0, dGPU on bus 1.
     prime = {
