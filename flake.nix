@@ -3,9 +3,12 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-26_05.url = "github:NixOS/nixpkgs/nixos-26.05";
 
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    home-manager-26_05.url = "github:nix-community/home-manager/release-26.05";
+    home-manager-26_05.inputs.nixpkgs.follows = "nixpkgs-26_05";
 
     # Independent of stable nixpkgs; used only for opencode.
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -15,8 +18,10 @@
   outputs =
     {
       nixpkgs,
+      nixpkgs-26_05,
       nixpkgs-unstable,
       home-manager,
+      home-manager-26_05,
       ...
     }:
     let
@@ -27,18 +32,27 @@
         nixbox1 = {
           system = "x86_64-linux";
           users = [ "anon" ];
+          # Avoid the NVIDIA PRIME regression on 26.11.
+          nixpkgs = nixpkgs-26_05;
+          home-manager = home-manager-26_05;
         };
 
         nixbox2 = {
           system = "x86_64-linux";
           users = [ "anon" ];
+          inherit nixpkgs home-manager;
         };
       };
 
       mkSystem =
         hostName:
-        { system, users }:
-        lib.nixosSystem {
+        {
+          system,
+          users,
+          nixpkgs,
+          home-manager,
+        }:
+        nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = { inherit hostName users; };
 
