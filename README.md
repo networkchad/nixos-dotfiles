@@ -110,7 +110,7 @@ A rebuild does not supply secrets or migrate runtime state:
 
 - **Account password:** none is declared, so a new account is locked. Set it as root before leaving the installer with `nixos-enter --root /mnt -c 'passwd anon'`, or later from a root rescue shell. The locked user cannot log in and elevate with `sudo`.
 - **Tailscale:** authenticate once per host with `sudo tailscale up`.
-- **Wi-Fi:** NetworkManager stores secrets under `/var/lib/NetworkManager`.
+- **Wi-Fi:** NetworkManager stores secrets under `/etc/NetworkManager/system-connections`.
 - **SOPS:** keep the age private key at `~/.config/sops/age/keys.txt` when using `k8s.nix`.
 
 This is an inventory of runtime state, not a backup system.
