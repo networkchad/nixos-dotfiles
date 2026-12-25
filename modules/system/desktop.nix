@@ -34,6 +34,8 @@
   security.rtkit.enable = true;
   services.pipewire.alsa.support32Bit = true; # Steam/Wine/old games
 
+  services.speechd.enable = false;
+
   # Suspend on lid close on battery or external power, but keep docked laptops running.
   # The session's xss-lock setup locks before sleep; logind does not handle locking.
   services.logind.settings.Login = {
