@@ -4,13 +4,12 @@
 {
   imports = [
     ../../modules/system/btrfs.nix
-    ../../modules/system/desktop.nix
+    ../../modules/system/dwm.nix
     ../../modules/system/network.nix
     ../../modules/system/power.nix
     ../../modules/system/memory.nix
     ../../modules/system/docker.nix
     ../../modules/system/k8s.nix
-    ../../modules/system/libvirtd.nix
     ../../modules/system/nvidia.nix
   ];
 

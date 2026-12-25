@@ -1,5 +1,5 @@
 _: {
-  imports = [ ../../modules/home/desktop.nix ];
+  imports = [ ../../modules/home/dwm.nix ];
 
   # Install-time compatibility baseline, not the current flake release.
   home.stateVersion = "26.05";

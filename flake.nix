@@ -11,7 +11,7 @@
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
   };
 
-  # Host and profile assembly only; service configuration lives in modules/hosts.
+  # Host and profile assembly only; service configuration lives in modules/ and hosts/.
   outputs =
     {
       nixpkgs,
@@ -100,7 +100,7 @@
                 nativeBuildInputs = [ pkgs.shellcheck ];
               }
               ''
-                shellcheck ${./src/slstatus/scripts/status.sh}
+                shellcheck ${./pkgs/slstatus/scripts/status.sh}
                 touch $out
               '';
 

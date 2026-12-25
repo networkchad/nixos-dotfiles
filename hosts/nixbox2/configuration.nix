@@ -4,7 +4,7 @@
 {
   imports = [
     ../../modules/system/btrfs.nix
-    ../../modules/system/desktop.nix
+    ../../modules/system/dwm.nix
     ../../modules/system/network.nix
     ../../modules/system/power.nix
     ../../modules/system/memory.nix
